@@ -1,0 +1,64 @@
+/* ===== SIDEBAR ===== */
+#sidebar {
+    width: 240px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transition: 0.3s;
+    background: #fff;
+    z-index: 1040;
+}
+
+/* collapsed desktop */
+#sidebar.collapsed {
+    width: 80px;
+}
+
+/* ===== BRAND SWITCH ===== */
+.brand-icon {
+    display: none;
+}
+
+/* when collapsed */
+#sidebar.collapsed .brand-text {
+    display: none;
+}
+
+#sidebar.collapsed .brand-icon {
+    display: inline-block;
+}
+
+/* hide text */
+#sidebar.collapsed .category-text,
+#sidebar.collapsed .category-title {
+    display: none;
+}
+
+/* ===== CONTENT ===== */
+.content-wrapper {
+    margin-left: 240px;
+    transition: 0.3s;
+}
+
+/* collapse sync */
+body.sidebar-collapsed .content-wrapper {
+    margin-left: 80px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    #sidebar {
+        transform: translateX(-100%);
+        width: 240px;
+    }
+
+    body.sidebar-open #sidebar {
+        transform: translateX(0);
+    }
+
+    .content-wrapper {
+        margin-left: 0 !important;
+    }
+}

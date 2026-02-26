@@ -1,51 +1,33 @@
-<!-- navbar.html -->
+<nav class="navbar navbar-dark bg-dark navbar-expand-lg sticky-top">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container-fluid">
+    <!-- MOBILE SIDEBAR TOGGLE -->
+    <button class="btn btn-outline-light d-md-none me-2" onclick="toggleSidebar()">
+        <i class="bi bi-list"></i>
+    </button>
 
-        <!-- Logo -->
-        <a class="navbar-brand fw-bold text-warning" href="/dashboard">
+    <!-- Logo -->
+    <!-- <a class="navbar-brand fw-bold text-warning" href="/home">
             ShopNest
+        </a> -->
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+
+        <!-- USER NAME (VISIBLE EVERYWHERE) -->
+        <span class="text-white small">
+            <i class="bi bi-person-circle"></i> {{ user }}
+        </span>
+
+        <a href="/home" class="btn btn-outline-light btn-sm">
+            <i class="bi bi-house"></i>
         </a>
 
-        <!-- Mobile Toggle -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <a href="/cart" class="btn btn-outline-light btn-sm">
+            <i class="bi bi-cart"></i>
+        </a>
 
-        <!-- Navbar Content -->
-        <div class="collapse navbar-collapse" id="navbarContent">
 
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                <!-- Dashboard Button -->
-                <li class="nav-item me-3">
-                    <a href="/dashboard" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-house-door-fill"></i> Dashboard
-                    </a>
-                </li>
-
-                <!-- Cart Button -->
-                <li class="nav-item me-3">
-                    <a href="/cart" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-cart-fill"></i> Cart
-                    </a>
-                </li>
-
-                <!-- Username -->
-                <li class="nav-item me-3 text-white">
-                    <i class="bi bi-person-circle"></i>
-                    {{user}}
-                </li>
-
-                <!-- Logout Button -->
-                <li class="nav-item">
-                    <a href="/logout" class="btn btn-warning btn-sm fw-bold">
-                        Logout
-                    </a>
-                </li>
-
-            </ul>
-        </div>
+        <a href="/logout" class="btn btn-warning btn-sm fw-bold">
+            Logout
+        </a>
     </div>
 </nav>

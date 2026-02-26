@@ -3,6 +3,7 @@ from pymongo import MongoClient
 from config import MONGO_URI, SECRET_KEY
 from bson.objectid import ObjectId
 import requests
+import random
 
 
 app = Flask(__name__)
@@ -27,7 +28,7 @@ def login():
         if user:
             if user["password"] == password:
                 session["user"] = name
-                return redirect(url_for("dashboard"))
+                return redirect("/home")
             else:
                 return "Invalid Password"
         else:
@@ -36,7 +37,7 @@ def login():
                 "password": password
             })
             session["user"] = name
-            return redirect(url_for("dashboard"))
+            return redirect("/home")
 
     return render_template("login.html")
 
@@ -58,13 +59,51 @@ def extract_price(value):
         return 0
 
 
-# Dashboard
-@app.route("/dashboard")
-def dashboard():
+# Home
+import random
+
+@app.route("/home")
+def home():
     if "user" not in session:
         return redirect(url_for("login"))
-    return render_template("dashboard.html", user=session["user"])
 
+    collections = ["grocery", "beauty", "kitchen", "electronics", "stationery"]
+
+    all_products = []
+
+    for col in collections:
+        docs = list(db[col].find())
+        for p in docs:
+            name = (
+                p.get("Product Name")
+                or p.get("Kitchen Item")
+                or p.get("Item Name")
+            )
+
+            price = (
+                p.get("Price (INR)")
+                or p.get("Price (₹)")
+                or p.get("Approx Price Range")
+            )
+
+            desc = p.get("Description", "")
+
+            all_products.append({
+                "name": name,
+                "price": price,
+                "desc": desc,
+                "category": col,
+                "id": str(p["_id"])
+            })
+
+    # RANDOMIZE
+    random.shuffle(all_products)
+
+    trending = all_products[:8]  # show 8 products
+
+    return render_template("home.html",
+                           user=session["user"],
+                           trending=trending)
 
 # CATEGORY PAGE
 @app.route("/category/<name>")

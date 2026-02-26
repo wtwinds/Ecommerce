@@ -1,0 +1,65 @@
+<div id="sidebar" class="bg-white border-end vh-100 position-fixed top-0 start-0 shadow-sm" style="z-index:1040;">
+
+    <!-- Header -->
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+
+        <a href="/home" class="text-decoration-none d-flex align-items-center gap-1">
+            <h5 class="fw-bold text-warning m-0 brand-text">ShopNest</h5>
+            <span class="brand-icon text-warning fs-4 fw-bold">SN</span>
+        </a>
+
+        <!-- TOGGLE BUTTON -->
+        <button class="btn btn-sm btn-light" onclick="toggleSidebar()">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+    <!-- Categories -->
+    <div class="p-2">
+
+        <h6 class="fw-bold mb-3 category-title">Categories</h6>
+
+        <div class="list-group list-group-flush">
+            <a href="/category/grocery" class="list-group-item">
+                <i class="bi bi-basket me-2"></i>
+                <span class="category-text">Grocery</span>
+            </a>
+
+            <a href="/category/kitchen" class="list-group-item">
+                <i class="bi bi-cup-hot me-2"></i>
+                <span class="category-text">Kitchen</span>
+            </a>
+
+            <a href="/category/beauty" class="list-group-item">
+                <i class="bi bi-stars me-2"></i>
+                <span class="category-text">Beauty</span>
+            </a>
+
+            <a href="/category/electronics" class="list-group-item">
+                <i class="bi bi-phone me-2"></i>
+                <span class="category-text">Electronics</span>
+            </a>
+
+            <a href="/category/stationery" class="list-group-item">
+                <i class="bi bi-pencil me-2"></i>
+                <span class="category-text">Stationery</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const body = document.body;
+
+        // Desktop collapse
+        if (window.innerWidth > 768) {
+            document.getElementById("sidebar").classList.toggle("collapsed");
+            body.classList.toggle("sidebar-collapsed");
+        }
+        // Mobile open
+        else {
+            body.classList.toggle("sidebar-open");
+        }
+    }
+</script>
