@@ -204,16 +204,24 @@ def pay(category, product_id):
 
     price = extract_price(raw_price)
 
-    # 🔥 BANK API CALL
+    # BANK API CALL
     res = requests.post(
-        "https://bank-stock-web.onrender.com/bank/api/pay",  # updated URI
+        "https://bank-stock-web.onrender.com/bank/api/pay",  
         json={
             "username": session["user"],
-            "amount": price
+            "amount": price,
+            "merchant": "ShopNest"
         }
     )
 
-    data = res.json()
+    # data = res.json()
+    try:
+       data = res.json()
+    except:
+        flash("Bank server error. Try again.")
+        return redirect(url_for("product_detail",
+                                category=category,
+                                product_id=product_id))
 
     if data.get("status") == "success":
         flash("Payment Successful")
@@ -226,11 +234,44 @@ def pay(category, product_id):
 
 
 #Checkout route
-@app.route("/checkout/<category>/<product_id>")
+# Checkout route (BANK LOGIN INSIDE CHECKOUT)
+@app.route("/checkout/<category>/<product_id>", methods=["GET", "POST"])
 def checkout(category, product_id):
     if "user" not in session:
         return redirect(url_for("login"))
 
+    # ---------------- POST = BANK LOGIN ----------------
+    if request.method == "POST":
+        login_id = request.form.get("login_id")
+        password = request.form.get("password")
+
+        try:
+            res = requests.post(
+                "https://bank-stock-web.onrender.com/bank/api/login",
+                json={
+                    "login_id": login_id,
+                    "password": password
+                },
+                timeout=5
+            )
+
+            data = res.json()
+
+        except:
+            flash("Bank server not responding")
+            return redirect(request.url)
+
+        # ❌ Invalid bank login
+        if data.get("status") != "success":
+            flash("Invalid Bank Credentials")
+            return redirect(request.url)
+
+        # ✅ Valid bank login → proceed payment
+        return redirect(url_for("pay",
+                                category=category,
+                                product_id=product_id))
+
+    # ---------------- GET = SHOW LOGIN UI ----------------
     product = db[category].find_one({"_id": ObjectId(product_id)})
 
     raw_price = (
@@ -241,14 +282,35 @@ def checkout(category, product_id):
 
     price = extract_price(raw_price)
 
-    return render_template(
-        "checkout.html",
-        user=session["user"],
-        product=product,
-        category=category,
-        product_id=product_id,
-        price=price
-    )
+    return render_template("checkout.html",
+                           user=session["user"],
+                           product=product,
+                           category=category,
+                           product_id=product_id,
+                           price=price)
+# @app.route("/checkout/<category>/<product_id>")
+# def checkout(category, product_id):
+#     if "user" not in session:
+#         return redirect(url_for("login"))
+
+#     product = db[category].find_one({"_id": ObjectId(product_id)})
+
+#     raw_price = (
+#         product.get("Price (INR)")
+#         or product.get("Price (₹)")
+#         or product.get("Approx Price Range")
+#     )
+
+#     price = extract_price(raw_price)
+
+#     return render_template(
+#         "checkout.html",
+#         user=session["user"],
+#         product=product,
+#         category=category,
+#         product_id=product_id,
+#         price=price
+#     )
 
 
 # LOGOUT
